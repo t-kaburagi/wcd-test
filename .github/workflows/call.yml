@@ -1,0 +1,42 @@
+name: Draft call for papers
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: call-${{ github.event.issue.number }}
+jobs:
+  draft:
+    # 公開リポジトリなので、管理者と共同編集者が作った Issue だけを処理する
+    if: >-
+      startsWith(github.event.issue.title, '[募集]') &&
+      github.event.issue.state == 'open' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      MESSAGE_FILE: /tmp/message.md
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make files
+        run: python3 .github/scripts/make_call.py
+      - name: Push branch and comment
+        run: |
+          branch="call/issue-$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add _presentations _posts
+          git commit -m "Draft call for papers from issue #$ISSUE"
+          git push --force origin "$branch"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?quick_pull=1&body=Closes%20%23$ISSUE"
+          printf '下書きを作りました。\n\n1. [内容を確認してプルリクエストを作る](%s)\n2. 「Files changed」で文面と日付を確認する\n3. 「Merge pull request」を押すと、数分で公開されます\n\nIssueを直すと下書きも作り直されます。\n' "$url" > "$MESSAGE_FILE"
+          gh issue comment "$ISSUE" --body-file "$MESSAGE_FILE"
+      - name: Report problems
+        if: failure()
+        run: |
+          [ -s "$MESSAGE_FILE" ] || echo "下書きの作成に失敗しました。Actions の記録を技術担当に確認してもらってください。" > "$MESSAGE_FILE"
+          gh issue comment "$ISSUE" --body-file "$MESSAGE_FILE"

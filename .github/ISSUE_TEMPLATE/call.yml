@@ -1,0 +1,46 @@
+name: 発表募集を作る
+description: 研究発表会のページと募集のお知らせを自動で下書きします
+title: "[募集] 第◯回研究発表会"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このフォームの内容は **誰でも見られます**。個人名・メールアドレス・電話番号は書かないでください。
+  - type: input
+    id: number
+    attributes: { label: 回数, description: "数字だけ。例: 38" }
+    validations: { required: true }
+  - type: input
+    id: date
+    attributes: { label: 開催日, description: "例: 2027-03-10" }
+    validations: { required: true }
+  - type: input
+    id: end
+    attributes: { label: 終了日, description: 複数日のときだけ }
+  - type: input
+    id: place
+    attributes: { label: 会場 }
+    validations: { required: true }
+  - type: input
+    id: address
+    attributes: { label: 住所 }
+  - type: dropdown
+    id: style
+    attributes:
+      label: 開催形式
+      options:
+        - ハイブリッド(現地+オンライン)
+        - 現地開催のみ
+        - オンラインのみ
+    validations: { required: true }
+  - type: input
+    id: deadline
+    attributes: { label: 発表申込締切, description: "例: 2027-01-15" }
+    validations: { required: true }
+  - type: input
+    id: manuscript
+    attributes: { label: 原稿締切, description: "例: 2027-02-10" }
+    validations: { required: true }
+  - type: textarea
+    id: theme
+    attributes: { label: テーマ・ひとこと, description: 任意。募集文の冒頭に入ります }

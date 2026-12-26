@@ -1,23 +1,7 @@
 """Issue フォームの内容から、発表会ページと募集のお知らせを作る。"""
-import datetime, json, os, pathlib, re, sys
+import datetime, json, re
 
-root = pathlib.Path(__file__).resolve().parents[2]
-issue = json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))["issue"]
-errors = []
-
-fields = {}
-for block in re.split(r"(?m)^### ", (issue.get("body") or "").replace("\r", "")):
-    label, _, value = block.partition("\n")
-    value = value.strip()
-    fields[label.strip()] = "" if value == "_No response_" else value
-
-def text(label, required=True):
-    v = " ".join(fields.get(label, "").split())
-    if required and not v:
-        errors.append(f"「{label}」が空です")
-    if re.search(r"[@＠]|\[at\]|0\d{1,4}-\d{1,4}-\d{3,4}", v):
-        errors.append(f"「{label}」にメールアドレスか電話番号があるようです")
-    return re.sub(r"[<>{}\[\]`]", "", v)
+from formlib import errors, fill, jp, root, setting, stop_if_errors, text, today
 
 def date(label, required=True):
     v = text(label, required)
@@ -44,18 +28,10 @@ page = root / "_presentations" / f"{int(number):03d}.md" if number.isdigit() els
 if page and page.exists():
     errors.append(f"第{number}回のページはすでにあります。直すときはファイルを編集してください")
 
-if errors:
-    pathlib.Path(os.environ["MESSAGE_FILE"]).write_text(
-        "下書きを作れませんでした。このIssueの本文を直して保存すると、もう一度作ります。\n\n"
-        + "".join(f"- {e}\n" for e in errors), encoding="utf-8")
-    sys.exit(1)
+stop_if_errors()
 
-config = (root / "_config.yml").read_text(encoding="utf-8")
-test = "【テスト】" if re.search(r"(?m)^test_mode: true", config) else ""
+test = "【テスト】" if setting("test_mode") == "true" else ""
 title = f"{test}第{int(number)}回 研究発表会"
-
-def jp(d):
-    return f"{d.year}年{d.month}月{d.day}日({'月火水木金土日'[d.weekday()]})"
 
 q = lambda s: json.dumps(s, ensure_ascii=False)
 front = [f"title: {q(title)}", f"event_date: {day}"]
@@ -68,16 +44,12 @@ page.parent.mkdir(exist_ok=True)
 page.write_text("---\n" + "\n".join(front) + "\n---\n" + (theme + "\n\n" if theme else "")
                 + "プログラムは決まりしだい掲載します。\n", encoding="utf-8", newline="\n")
 
-created = datetime.datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00"))
-today = (created + datetime.timedelta(hours=9)).date()
-body = (root / "templates" / "募集文.md").read_text(encoding="utf-8")
 values = {
     "title": title, "theme": theme, "place": place, "style": style,
     "year_date": jp(day) + (f"〜{jp(end)}" if end and end != day else ""),
     "deadline": jp(deadline), "manuscript": jp(manuscript),
     "page_link": "{{ '/presentations/%03d/' | relative_url }}" % int(number),
 }
-body = re.sub(r"\{(\w+)\}", lambda m: values.get(m.group(1), m.group(0)), body)
-post = root / "_posts" / f"{today}-boshu-{int(number)}.md"
-post.write_text(f"---\ntitle: {q(title + ' 発表募集のお知らせ')}\ncategory_label: 発表会\n---\n" + body,
+post = root / "_posts" / f"{today()}-boshu-{int(number)}.md"
+post.write_text(f"---\ntitle: {q(title + ' 発表募集のお知らせ')}\ncategory_label: 発表会\n---\n" + fill("募集文.md", values),
                 encoding="utf-8", newline="\n")

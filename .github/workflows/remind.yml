@@ -1,0 +1,24 @@
+name: Remind program notice
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 毎日 9:00(日本時間)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open reminder issues
+        run: |
+          python3 .github/scripts/remind.py > /tmp/due.txt
+          gh issue list --state all --limit 200 --json title --jq '.[].title' > /tmp/titles.txt
+          while read -r event; do
+            title="[リマインド] プログラム未掲載: $event"
+            grep -qxF "$title" /tmp/titles.txt && continue
+            gh issue create --title "$title" --body "開催まで2週間以内です。「Issues」>「New issue」>「開催通知(プログラム)を作る」から掲載してください。掲載したら、このIssueは閉じてください。"
+          done < /tmp/due.txt

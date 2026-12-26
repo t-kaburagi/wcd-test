@@ -1,0 +1,30 @@
+name: 開催通知(プログラム)を作る
+description: 当日プログラムの掲載と、お知らせ・メール文面を下書きします
+title: "[開催] 第◯回研究発表会"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このフォームの内容は **誰でも見られます**。メールアドレス・電話番号・会議のURLやパスコードは書かないでください。
+        先に「発表募集を作る」で開催ページを公開しておいてください。
+  - type: input
+    id: number
+    attributes: { label: 回数, description: "数字だけ。例: 38" }
+    validations: { required: true }
+  - type: textarea
+    id: program
+    attributes:
+      label: プログラム
+      description: 時刻、題目、発表者(所属)をそのまま貼り付けます。空行で区切れます
+      placeholder: |
+        13:00-13:30 受付
+
+        13:30-14:00 (1) 題目
+        ○発表者(所属)
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: 参加申込・開催案内のURL, description: "情報処理学会の開催案内ページなど(任意)" }
+  - type: textarea
+    id: note
+    attributes: { label: ひとこと, description: 任意。お知らせの冒頭に入ります }

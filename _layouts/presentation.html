@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<section><div class="wrap article">
+<h1>{{ page.title }}</h1>
+<table>
+  <tr><th>開催日</th><td>{{ page.event_date | date: "%Y年%-m月%-d日" }}</td></tr>
+  {% if page.end_date %}<tr><th>終了日</th><td>{{ page.end_date | date: "%Y年%-m月%-d日" }}</td></tr>{% endif %}
+  {% if page.deadline %}<tr><th>申込締切</th><td>{{ page.deadline | date: "%Y年%-m月%-d日" }}</td></tr>{% endif %}
+  {% if page.place %}<tr><th>会場</th><td>{{ page.place }}</td></tr>{% endif %}
+  {% if page.address %}<tr><th>住所</th><td>{{ page.address }}<br><a href="https://www.google.com/maps/search/?api=1&query={{ page.address | url_encode }}">地図を開く</a></td></tr>{% endif %}
+  {% if page.host %}<tr><th>主催</th><td>{{ page.host }}</td></tr>{% endif %}
+  {% if page.fee %}<tr><th>参加費</th><td>{{ page.fee }}</td></tr>{% endif %}
+</table>
+{{ content }}
+</div></section>

@@ -1,0 +1,111 @@
+---
+layout: default
+---
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">情報処理学会の研究会 · WCD</div>
+      <h1>多様な人々が、<br><em>ともによりよく暮らせる</em><br>地域へ。</h1>
+      <p class="lead">高齢社会デザイン研究の蓄積を受け継ぎ、情報技術と多様な専門分野をつなぐ。人と地域のウェルビーイングを高める研究と実践の交流の場です。</p>
+      <div class="cta">
+        <a class="btn primary" href="{{ '/presentations/' | relative_url }}">研究発表会・参加案内 →</a>
+        <a class="btn ghost" href="{{ '/join/' | relative_url }}">入会案内</a>
+      </div>
+    </div>
+    {% if site.test_mode %}
+    <div class="art-box">
+      <div id="art-a">{% include hero.svg %}</div>
+      <div id="art-b" hidden>{% include hero-b.svg %}</div>
+      <div class="art-switch" role="group" aria-label="イラスト案の切り替え">
+        <button type="button" data-art="a" aria-pressed="true">イラスト案1</button>
+        <button type="button" data-art="b" aria-pressed="false">イラスト案2</button>
+      </div>
+    </div>
+    {% else %}
+    {% include hero.svg %}
+    {% endif %}
+  </div>
+</div>
+
+<section id="events"><div class="wrap">
+  <h2><small>NEXT EVENT</small>次回の研究発表会</h2>
+  {% assign today = site.time | date: "%Y%m%d" | plus: 0 %}
+  {% assign list = site.presentations | sort: "event_date" %}
+  {% assign count = 0 %}
+  {% for p in list %}
+    {% assign last = p.end_date | default: p.event_date %}
+    {% assign d = last | date: "%Y%m%d" | plus: 0 %}
+    {% if d >= today %}
+    {% assign count = count | plus: 1 %}
+  <div class="event upcoming" data-end="{{ d }}">
+    <div class="date"><span>{{ p.event_date | date: "%Y" }}</span><b>{{ p.event_date | date: "%-m/%-d" }}</b></div>
+    <div><h3>{{ p.title }}</h3><p>{{ p.place }}{% if p.deadline %} ・ 申込締切 {{ p.deadline | date: "%-m月%-d日" }}{% endif %}</p></div>
+    <a class="btn" href="{{ p.url | relative_url }}">参加案内を見る</a>
+  </div>
+    {% endif %}
+  {% endfor %}
+  <p id="no-event"{% if count > 0 %} hidden{% endif %}>次回の日程は調整中です。</p>
+  <p><a href="{{ '/presentations/' | relative_url }}">過去の開催一覧へ →</a></p>
+</div></section>
+
+<section id="news"><div class="wrap">
+  <h2><small>NEWS</small>お知らせ</h2>
+  {% include news-list.html limit=3 %}
+  <p style="text-align:right;margin:12px 0 0"><a href="{{ '/news/' | relative_url }}">お知らせ一覧へ →</a></p>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2><small>ABOUT</small>課題への対応から、価値の創造へ。</h2>
+  <p class="sub">高齢者の課題は、子育て世代や障がいのある人など、地域全体のあり方と切り離せません。ウェルビーイング(身体的・精神的・社会的に良好な状態)を軸に、異分野の研究者・行政関係者・実務家が交流します。</p>
+  <p><a href="{{ '/about/' | relative_url }}">研究会の趣旨と研究分野の詳細 →</a></p>
+</div></section>
+
+<section id="areas" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <h2><small>RESEARCH AREAS</small>研究テーマの例</h2>
+  <p class="sub">テーマは互いに重なります。分野をまたぐ発表も歓迎します。</p>
+  <div class="cards">
+    <article class="card"><div class="ico"><svg viewBox="0 0 32 32"><path d="M4 26h24M7 26V14l6-4v16M13 26V8l7 4v14M20 26V16l5 3v7"/></svg></div>
+      <h3>ウェルビーイングと社会実装</h3><p>ウェルビーイングの理解・評価と、地域での実践。価値創造、施策提案、実証実験。</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"/><path d="M8 16a8 8 0 0 1 16 0M4 16a12 12 0 0 1 24 0M8 16a8 8 0 0 0 16 0"/></svg></div>
+      <h3>AI・ロボティクスと支援技術</h3><p>AI、生成AI、フィジカルAI、IoT、VR・XR、ロボット。福祉介護機器やウェアラブル機器などの生活支援技術。</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14V10a5 5 0 0 1 10 0v4"/></svg></div>
+      <h3>データ活用とプライバシー</h3><p>医療・介護・健康データの分析と共有。パーソナル情報の利活用と保護。</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 32 32"><path d="M16 27s-10-6-10-14a6 6 0 0 1 10-4 6 6 0 0 1 10 4c0 8-10 14-10 14z"/></svg></div>
+      <h3>健康・ケアと支援の連携</h3><p>認知症の早期発見とケア、摂食嚥下、運動支援。支援の知識を共有し、多職種で協働する仕組み。</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 32 32"><path d="M5 9h16a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/><path d="M26 14h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3v3l-4-3"/></svg></div>
+      <h3>子育てと包摂的な地域づくり</h3><p>子育て、少子化、孤立、障がい、生活困窮への支援。誰もが参加し、ともに暮らせる地域のデザイン。</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 32 32"><path d="M4 15 16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg></div>
+      <h3>働き方と持続可能な地域</h3><p>働き方改革、雇用創出、農福連携。自助・共助を支え、地域の暮らしを持続させる仕組み。</p></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>ACTIVITIES</small>研究会の活動・特徴</h2>
+  <ul>
+    <li>研究発表会を開催します</li>
+    <li>特別講演やパネルディスカッションに、他分野の研究者や国・自治体の関係者を招きます</li>
+    <li>他の研究会・学会との共催・連携を進めます</li>
+  </ul>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="join" id="join">
+    <div>
+      <h2><small>JOIN US</small>いっしょに考えませんか</h2>
+      <p>研究者、学生、行政、企業、現場の実務家の方を歓迎します。</p>
+    </div>
+    <div style="text-align:center"><a class="btn primary" href="{{ '/join/' | relative_url }}">入会案内を見る</a></div>
+  </div>
+</div></section>
+
+<script>
+// 旧WordPressのアドレス(?p=123、?page_id=10)を新しいページへ案内する
+(function(){
+  var map={
+  {% for d in site.documents %}{% if d.wp_id %}"{{ d.wp_id }}":"{{ d.url | relative_url }}",{% endif %}{% endfor %}
+  {% for d in site.pages %}{% if d.wp_id %}"{{ d.wp_id }}":"{{ d.url | relative_url }}",{% endif %}{% endfor %}
+  };
+  var q=new URLSearchParams(location.search),id=q.get('p')||q.get('page_id');
+  if(id&&map[id])location.replace(map[id]);
+})();
+</script>

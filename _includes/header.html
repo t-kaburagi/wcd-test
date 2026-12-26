@@ -1,0 +1,20 @@
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="46" height="46">
+      <span><span class="en">{{ site.title_en }}</span><span class="ja">{{ site.title }}</span></span>
+    </a>
+    <nav id="nav" aria-label="メイン"><ul>
+      <li><a href="{{ '/about/' | relative_url }}">研究会について</a></li>
+      <li><a href="{{ '/' | relative_url }}#areas">研究分野</a></li>
+      <li><a href="{{ '/presentations/' | relative_url }}">発表会</a></li>
+      <li><a href="{{ '/news/' | relative_url }}">お知らせ</a></li>
+      <li><a href="{{ '/join/' | relative_url }}">入会案内</a></li>
+    </ul></nav>
+    <div class="tools" role="group" aria-label="表示設定">
+      <button id="fs" aria-pressed="false">文字 大</button>
+      <button id="th" aria-pressed="false">暗色</button>
+      <button id="menu" class="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,29 @@
+title: ウェルビーイング・地域デザイン研究会
+title_en: Well-being and Community Design
+description: 情報処理学会 ウェルビーイング・地域デザイン(WCD)研究会
+lang: ja
+timezone: Asia/Tokyo
+# 公開先が https://組織名.github.io/リポジトリ名/ の場合は "/リポジトリ名" にする
+baseurl: "/wcd-test"   # テスト用リポジトリ名。本番で独自ドメインを使うときは ""
+url: ""
+# テスト期間中は true。検索エンジン除けと「テスト版」の帯を出す。本番公開時に false にする
+test_mode: true
+permalink: /news/:year-:month-:day-:title/
+
+collections:
+  presentations:
+    output: true
+    permalink: /presentations/:name/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: presentations }
+    values: { layout: presentation }
+
+exclude:
+  - README.md
+  - templates
+  - テスト運用.md

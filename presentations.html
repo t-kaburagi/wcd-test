@@ -1,0 +1,10 @@
+---
+title: 研究発表会
+permalink: /presentations/
+---
+{% assign list = site.presentations | sort: "event_date" | reverse %}
+{% if list.size == 0 %}<p>掲載準備中です。</p>{% endif %}
+<ul>
+{% for p in list %}<li>{{ p.event_date | date: "%Y.%m.%d" }} <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+{% endfor %}
+</ul>

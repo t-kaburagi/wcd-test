@@ -1,0 +1,9 @@
+{% assign n = include.limit | default: 1000 %}
+{% assign pinned = site.posts | where: "pinned", true %}
+{% assign others = site.posts | where_exp: "p", "p.pinned != true" %}
+{% assign all = pinned | concat: others %}
+<ul class="news">
+  {% for post in all limit: n %}
+  <li><time>{{ post.date | date: "%Y.%m.%d" }}</time><span class="cat">{{ post.category_label | default: "お知らせ" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+</ul>
